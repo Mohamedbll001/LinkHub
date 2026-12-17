@@ -1,0 +1,16 @@
+[
+    {
+        "link_id": 1,
+        "user_id": 1,
+        "title": "GitHub",
+        "url": "https://github.com",
+        "position": 1
+    },
+    {
+        "link_id": 2,
+        "user_id": 1,
+        "title": "Instagram",
+        "url": "https://instagram.com",
+        "position": 2
+    }
+]
