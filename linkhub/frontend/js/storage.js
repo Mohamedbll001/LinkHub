@@ -6,11 +6,12 @@ const KEYS = {
     products: "linkhub_products",
     posts: "linkhub_posts",
     orders: "linkhub_orders",
+    theme: "linkhub_theme",
 };
 
-/* reqd w save */
+/* read w save */
 
-function reqddata(key, fallback) 
+function readdata(key, fallback) 
 {
     try {
         const raw = localStorage.getItem(key)
@@ -27,7 +28,6 @@ function writedata(key, value) {
         return false
     } catch {
         console.error("broo wirte error: ", error);
-        showToast("Storage is full! Use smaller images or delete some items.", "error");
         return false;
     }
 }
@@ -36,4 +36,38 @@ function writedata(key, value) {
 
 function generateid() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+function getAll(key) {
+    return readdata(key, []);
+}
+
+function addItem(key, item){
+    const items = getAll(key);
+    item.id = generateid();
+    items.push(item);
+    return writedata(key, items);
+}
+
+/* update */
+
+function updateItem(key, id, changes) {
+    const items = getAll(key);
+    const updateItem = items.map((item) =>{
+        if (item.id === id) {
+            return { ...items, ...changes};
+        }
+        return item;
+    });
+    return writedata(key, updateItem);
+}
+
+/* delete hna ankmlo CRUD*/
+
+function deleteItem(key, id) {
+    const items = getAll(key);
+    const filtereditems = items.filter((item) =>{
+        return item.id !== id;
+    });
+    return writedata(key, filtereditems);
 }

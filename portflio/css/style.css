@@ -24,7 +24,7 @@ a {
 
 img { 
   max-width: 100%; 
-  display: block; 
+  on
 }
 
 /*navbar*/
@@ -272,13 +272,19 @@ img {
   margin-top: 30px;
 }
 
+.features-grid p {
+  display: flex;
+  flex-direction: column;
+}
+
 .feature-card {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   align-items: center;
   text-align: center;
   min-width: 250px;
-  max-width: 300px;
+  max-width: 350px;
   padding: 20px;
   background: rgba(255, 255, 255, 0.06);
   border-radius: 12px;
