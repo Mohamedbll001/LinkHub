@@ -33,13 +33,13 @@
           <a href="#faq">FAQ</a>
         </nav>
         <div class="nav-actions" id="navActions">
-          <a href="login.html" class="btn btn-outline">Login</a>
+          <a href="login.php" class="btn btn-outline">Login</a>
           <a href="register.html" class="btn btn-primary">Create Account</a>
         </div>
       </div>
     </div>
   </header>
-
+  
   <main>
     <!-- ============ HERO ============ -->
     <section class="hero">

@@ -1,11 +1,40 @@
 
 <?php
-require_once __DIR__ . "/../backend/storage.php";
+require_once __DIR__ . "/../backend/links.php";
 
-$links = readData(
-    __DIR__ . "/../backend/data/links.json"
-);
+$file = __DIR__ . "/../backend/data/links.json";
 
+if (isset($_POST["add_link"])) {
+
+    $title = trim($_POST["title"] ?? "");
+    $url = trim($_POST["url"] ?? "");
+
+    if ($title !== "" && filter_var($url, FILTER_VALIDATE_URL)) {
+
+        if (addLink($file, $title, $url)) {
+            header("Location: studio.php?tab=links");
+            exit;
+        }
+    }
+}
+
+function writeData($file, $data) {
+    $json = json_encode($data, JSON_PRETTY_PRINT);
+
+    return file_put_contents($file, $json) !== false;
+}
+
+if (isset($_POST["delete_link"])) {
+    $linkId = $_POST["link_id"] ?? "";
+
+    if ($linkId !== "") {
+        deleteLink($file, $linkId);
+        header("Location: studio.php?tab=links");
+        exit;
+    }
+}
+
+$links = readData($file);
 $services = [];
 
 $totalLinks = count($links);
@@ -107,15 +136,15 @@ $totalServices = count($services);
 
                     <div class="action-buttons">
 
-                        <button class="action-btn" data-open-tab="links">
+                        <button href="#links" class="action-btn" data-open-tab="links">
                             + Add a new link
                         </button>
 
-                        <button class="action-btn" data-open-tab="services">
+                        <button href="#services" class="action-btn" data-open-tab="services">
                             + Offer a service
                         </button>
 
-                        <button class="action-btn" data-open-tab="profile">
+                        <button href="#profile" class="action-btn" data-open-tab="profile">
                             Edit your profile
                         </button>
 
@@ -129,9 +158,47 @@ $totalServices = count($services);
 
             <section class="studio-tab" id="links">
 
-                <div class="studio-heading">
-                    <h1>My Links</h1>
-                    <p>Manage your personal links.</p>
+                <div class="studio-heading links-heading">
+                    <div>
+                        <h1>My Links</h1>
+                        <p>Manage your personal links.</p>
+                    </div>
+                    <button class="add-link-btn">+ Add Link</button>
+                </div>
+
+                <div class="input-group">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search links..." id="search-links">
+                        <button class="search-link-btn">Search</button>
+                    </div>
+                    <form class="add-link-container"
+                        method="POST"
+                        action="studio.php?tab=links">
+
+                        <input type="hidden"
+                            name="link_id"
+                            id="edit-link-id" data-id="<?= htmlspecialchars($link["link_id"]) ?>">
+
+                        <input type="text"
+                            name="title"
+                            id="new-link-title"
+                            placeholder="Link Title"
+                            required data-title="<?= htmlspecialchars($link["title"]) ?>">
+
+                        <input type="url"
+                            name="url"
+                            id="new-link-url"
+                            placeholder="Link URL"
+                            required data-url="<?= htmlspecialchars($link["url"]) ?>">
+
+                        <button type="submit"
+                                class="add-link-btn"
+                                id="link-submit"
+                                name="add_link">
+                            Add Link
+                        </button>
+
+                    </form>
                 </div>
 
                 <div class="links-list">
@@ -153,8 +220,14 @@ $totalServices = count($services);
                             </div>
 
                             <div class="link-actions">
-                                <button>Edit</button>
-                                <button>Delete</button>
+                                
+                                <button type="button">
+                                    Edit
+                                </button>  
+                                <form method="POST" action="studio.php?tab=links">
+                                    <input type="hidden" name="link_id" value="<?= htmlspecialchars($link["link_id"]) ?>">
+                                    <button type="submit" name="delete_link">Delete</button>
+                                </form>
                             </div>
 
                         </div>
